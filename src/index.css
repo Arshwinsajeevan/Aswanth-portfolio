@@ -106,9 +106,21 @@ button {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+.mobile-toggle {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .desktop-menu {
     display: none !important;
+  }
+
+  .mobile-toggle {
+    display: block !important;
+  }
+
+  .mobile-toggle {
+    display: block !important;
   }
 
   .hero-content {

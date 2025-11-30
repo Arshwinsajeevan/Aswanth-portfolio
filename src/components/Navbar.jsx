@@ -60,10 +60,56 @@ const Navbar = () => {
                     </motion.button>
                 </ul>
 
-                {/* Mobile Menu Toggle (Hidden on desktop via CSS media queries usually, but doing inline for now or need CSS) */}
-                {/* For now, I'll rely on CSS to hide desktop-menu on mobile, but I haven't added media queries yet. 
-            I'll add a simple style block or update index.css later. 
-            Let's keep it simple for now. */}
+                {/* Mobile Menu Toggle */}
+                <div className="mobile-toggle">
+                    <button onClick={() => setIsOpen(!isOpen)} style={{ color: 'var(--text-primary)' }}>
+                        {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
+
+                {/* Mobile Menu Overlay */}
+                <AnimatePresence>
+                    {isOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            className="glass"
+                            style={{
+                                position: 'absolute',
+                                top: '80px',
+                                left: '0',
+                                right: '0',
+                                padding: '20px',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '20px',
+                                alignItems: 'center',
+                                zIndex: 99,
+                                backgroundColor: 'var(--bg-primary)', // Solid background to prevent overlap
+                                borderBottom: '1px solid var(--accent)'
+                            }}
+                        >
+                            {navLinks.map((link) => (
+                                <a
+                                    key={link.name}
+                                    href={link.href}
+                                    onClick={() => setIsOpen(false)}
+                                    style={{ fontSize: '1.1rem', color: 'var(--text-primary)' }}
+                                >
+                                    {link.name}
+                                </a>
+                            ))}
+                            <button
+                                onClick={toggleTheme}
+                                style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--accent)' }}
+                            >
+                                {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                            </button>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
         </nav>
     );
